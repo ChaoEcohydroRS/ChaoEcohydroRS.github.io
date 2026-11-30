@@ -27,6 +27,7 @@ npm run preview    # serve the production build
 | The two project pages | `src/content/projects/*.md` (front matter holds contribution, baseline, test, uncertainties, links) |
 | Biography and interests (homepage "About") | `src/content/pages/about.md` |
 | Teaching and mentoring page | `src/content/pages/teaching.md` |
+| Animations on the Teaching page, their still frames and scripts | `public/teaching/` |
 | Future research (homepage and Research page) | `src/content/pages/future.md` |
 | Publications | `src/data/publications.bib` (`selected = {home}` shows an entry on the homepage; `project = {<project file name>}` lists it on that project page) |
 | Talks page: conference presentations | `src/data/talks.json` (invited talks come from `cv.json`) |

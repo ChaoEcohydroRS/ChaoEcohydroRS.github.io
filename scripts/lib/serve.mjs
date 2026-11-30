@@ -14,6 +14,7 @@ const TYPES = {
 	'.svg': 'image/svg+xml',
 	'.webp': 'image/webp',
 	'.png': 'image/png',
+	'.gif': 'image/gif',
 	'.jpg': 'image/jpeg',
 	'.woff2': 'font/woff2',
 	'.woff': 'font/woff',
