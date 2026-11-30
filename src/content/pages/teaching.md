@@ -51,7 +51,7 @@ The script that makes each animation is linked in its caption.
 <source srcset="dinosaur_as_satellite_image_still.webp" media="(prefers-reduced-motion: reduce)" />
 <img src="dinosaur_as_satellite_image.gif" alt="A pixel drawing of an orange dinosaur walks from west to east across a satellite picture of North Carolina." width="720" height="320" loading="lazy" decoding="async" />
 </picture>
-<figcaption>A dinosaur loaded into Google Earth Engine as if it were a satellite image. The drawing is a grid of 46 by 26 numbers. Map coordinates place it over North Carolina, and each frame moves it 28 km east. This is my version of an animation shared in the Earth Engine community. Background: NASA MODIS. <a href="dinosaur_as_satellite_image.py">Python script</a>.<span class="play"> <a href="dinosaur_as_satellite_image.gif">Play the animation</a>.</span></figcaption>
+<figcaption>A dinosaur loaded into Google Earth Engine as if it were a satellite image. The drawing is a grid of 46 by 26 numbers. Map coordinates place it over North Carolina, and each frame moves it 28 km east. This is my version of an animation shared in the Earth Engine community. Background: NASA MODIS. <a href="https://github.com/ChaoEcohydroRS/ChaoEcohydroRS.github.io/blob/main/public/teaching/dinosaur_as_satellite_image.py">Python script</a>.<span class="play"> <a href="dinosaur_as_satellite_image.gif">Play the animation</a>.</span></figcaption>
 </figure>
 
 <figure>
@@ -59,7 +59,7 @@ The script that makes each animation is linked in its caption.
 <source srcset="a74_iceberg_sentinel1_still.webp" media="(prefers-reduced-motion: reduce)" />
 <img src="a74_iceberg_sentinel1.gif" alt="Radar images in which iceberg A-74 rotates around the western tip of the Brunt Ice Shelf and drifts away along the coast." width="540" height="540" loading="lazy" decoding="async" />
 </picture>
-<figcaption>Iceberg A-74 swings around the western tip of Antarctica’s Brunt Ice Shelf in 15 Sentinel-1 radar passes, 14 July to 14 September 2021. Radar sees through cloud and the polar night. I rebuilt this sequence in Google Earth Engine after an <a href="https://www.esa.int/media/a-74-iceberg-near-collision-with-brunt-ice-shelf">animation published by the European Space Agency</a>. Contains modified Copernicus Sentinel data (2021). <a href="a74_iceberg_sentinel1.py">Python script</a>.<span class="play"> <a href="a74_iceberg_sentinel1.gif">Play the animation</a>.</span></figcaption>
+<figcaption>Iceberg A-74 swings around the western tip of Antarctica’s Brunt Ice Shelf in 15 Sentinel-1 radar passes, 14 July to 14 September 2021. Radar sees through cloud and the polar night. I rebuilt this sequence in Google Earth Engine after an <a href="https://www.esa.int/media/a-74-iceberg-near-collision-with-brunt-ice-shelf">animation published by the European Space Agency</a>. Contains modified Copernicus Sentinel data (2021). <a href="https://github.com/ChaoEcohydroRS/ChaoEcohydroRS.github.io/blob/main/public/teaching/a74_iceberg_sentinel1.py">Python script</a>.<span class="play"> <a href="a74_iceberg_sentinel1.gif">Play the animation</a>.</span></figcaption>
 </figure>
 
 ## Mentoring
