@@ -1,7 +1,57 @@
 [
   {
-    "title": "Flood mapping with radar",
-    "text": "Repeat-pass L-band airborne radar (UAVSAR) mapped how flood extent changed during Hurricane Florence. Later work evaluates commercial Capella SAR for high-tide flooding with field validation.",
+    "id": "forested-wetlands-nisar",
+    "group": "ongoing",
+    "kicker": "Forested wetlands · NASA NISAR, 2026-2029",
+    "title": "Inundation, subsidence, and tree mortality in forested wetlands",
+    "text": "In a NASA NISAR project led by Tamlin Pavelsky at UNC, I develop the algorithms that identify inundation beneath forest canopies from NISAR, SWOT, and Sentinel-1. The work begins in the lower Roanoke River floodplain.",
+    "image": {
+      "alt": "Near-infrared satellite view of the lower Roanoke River floodplain in winter. Flooded bottomland forest is dark, and farmland is bright red.",
+      "credit": "Lower Roanoke River floodplain. Sentinel-2, winter 2024, near-infrared composite. Contains modified Copernicus Sentinel data."
+    },
+    "links": [
+      { "label": "NISAR mission (NASA)", "href": "https://science.nasa.gov/mission/nisar/" }
+    ]
+  },
+  {
+    "id": "high-tide-flooding",
+    "group": "ongoing",
+    "kicker": "Coastal flooding · In progress",
+    "title": "High-tide flooding in coastal communities",
+    "text": "With the Coastal Hazards Lab at NC State and colleagues at UNC, I task commercial radar satellites (Capella) and compare what they record with flood sensors on the ground, to learn how often low-lying streets flood at high tide.",
+    "image": {
+      "alt": "Aerial photograph of Carolina Beach, North Carolina: houses and streets between a marina basin and the ocean beach.",
+      "credit": "Carolina Beach, North Carolina. USDA NAIP aerial photography, 2022."
+    },
+    "links": [
+      { "label": "Coastal Hazards Lab (NC State)", "href": "https://chaz.wordpress.ncsu.edu/research/" }
+    ]
+  },
+  {
+    "id": "coastal-water-clarity",
+    "group": "ongoing",
+    "kicker": "Coastal water · In progress",
+    "title": "Coastal water clarity from ICESat-2",
+    "text": "With collaborators at Oregon State University, I work on estimating how quickly light fades with depth in coastal water (the diffuse attenuation coefficient, Kd) from ICESat-2 photon profiles.",
+    "image": {
+      "alt": "Satellite view of Cape Lookout, North Carolina, with pale sediment over the shoals grading into dark, clear ocean water.",
+      "credit": "Cape Lookout, North Carolina. Sentinel-2. Contains modified Copernicus Sentinel data."
+    },
+    "links": [
+      { "label": "Paper (Remote Sensing of Environment, 2024)", "href": "https://doi.org/10.1016/j.rse.2024.114222" },
+      { "label": "Land-sea mask tool", "href": "https://doi.org/10.5281/zenodo.8432550" }
+    ]
+  },
+  {
+    "id": "florence-flood-mapping",
+    "group": "published",
+    "kicker": "Flood mapping · 2022",
+    "title": "Flood mapping with radar during Hurricane Florence",
+    "text": "Repeat-pass L-band airborne radar (UAVSAR) mapped how flood extent changed from day to day during Hurricane Florence in 2018.",
+    "image": {
+      "alt": "Radar change image of the Northeast Cape Fear River region after Hurricane Florence. Newly flooded land shows in red.",
+      "credit": "Northeast Cape Fear River region. Sentinel-1 radar before and after Hurricane Florence, September 2018, with newly flooded land in red. Contains modified Copernicus Sentinel data."
+    },
     "links": [
       { "label": "Paper (Water Resources Research, 2022)", "href": "https://doi.org/10.1029/2021WR030606" },
       { "label": "Code", "href": "https://github.com/ChaoEcohydroRS/FlorenceFlood_UAVSAR_Repo" },
@@ -9,36 +59,49 @@
     ]
   },
   {
+    "id": "ghost-forests",
+    "group": "published",
+    "kicker": "Coastal forests · 2025",
     "title": "Ghost forests on the Atlantic coast",
     "text": "A deep learning study with sub-meter aerial imagery mapped 11.9 million standing dead trees across 11 Atlantic-coast states and found extensive, previously undocumented ghost forests.",
+    "image": {
+      "alt": "Aerial photograph of the shoreline of the Alligator River National Wildlife Refuge, North Carolina, where forest borders marsh and open water.",
+      "credit": "Alligator River National Wildlife Refuge, North Carolina. USDA NAIP aerial photography, 2022."
+    },
     "links": [
       { "label": "Paper (Nature Sustainability, 2025)", "href": "https://doi.org/10.1038/s41893-025-01691-w" },
       { "label": "Preprint on rising water and forest mortality (2026)", "href": "https://doi.org/10.64898/2026.09.21.753189" }
     ]
   },
   {
+    "id": "canopy-height",
+    "group": "published",
+    "kicker": "Forest structure · 2025",
     "title": "Canopy height from GEDI, optical, and SAR data",
     "text": "Interpretable machine learning fuses optical and SAR data with GEDI lidar samples to map canopy height in southeastern North Carolina.",
+    "image": {
+      "alt": "Aerial photograph of pine plantations of different ages, clearings, and natural forest in southeastern North Carolina.",
+      "credit": "Managed and natural forest in southeastern North Carolina. USDA NAIP aerial photography, 2022."
+    },
     "links": [
       { "label": "Paper (Remote Sensing, 2025)", "href": "https://doi.org/10.3390/rs17091536" },
       { "label": "Data", "href": "https://doi.org/10.5281/zenodo.11176727" }
     ]
   },
   {
+    "id": "peace-athabasca-delta",
+    "group": "published",
+    "kicker": "Wetlands · 2023",
     "title": "Wetland vegetation from imaging spectroscopy, radar, and lidar",
     "text": "In the Peace-Athabasca Delta, airborne imaging spectroscopy mapped plant communities with over 85 percent accuracy. UAV lidar and radar added vegetation structure and flooding.",
+    "image": {
+      "alt": "Satellite view of the Peace-Athabasca Delta, Alberta, with shallow sediment-laden lakes surrounded by wetlands and river channels.",
+      "credit": "Peace-Athabasca Delta, Alberta. Landsat 8 and 9, summers 2021-2024. NASA and USGS."
+    },
     "links": [
       { "label": "Paper (Remote Sensing of Environment, 2023)", "href": "https://doi.org/10.1016/j.rse.2023.113646" },
       { "label": "Code", "href": "https://github.com/ChaoEcohydroRS/ABoVE_PAD_AVIRIS-NG" },
       { "label": "Vegetation classification", "href": "https://doi.org/10.3334/ORNLDAAC/2069" }
-    ]
-  },
-  {
-    "title": "Coastal water clarity from ICESat-2",
-    "text": "With collaborators at Oregon State University, I work on estimating how quickly light fades with depth in coastal water (the diffuse attenuation coefficient, Kd) from ICESat-2 photon profiles.",
-    "links": [
-      { "label": "Paper (Remote Sensing of Environment, 2024)", "href": "https://doi.org/10.1016/j.rse.2024.114222" },
-      { "label": "Land-sea mask tool", "href": "https://doi.org/10.5281/zenodo.8432550" }
     ]
   }
 ]

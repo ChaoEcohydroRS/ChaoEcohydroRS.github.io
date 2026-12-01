@@ -7,6 +7,9 @@ summary: >-
   one shore can differ from the level tens of kilometers away. I use SWOT observations and NOAA
   gauges to test a nearest-gauge estimate on satellite passes withheld from the analysis.
 status: In progress
+image:
+  alt: Satellite view of Pamlico Sound, its river estuaries, and the Outer Banks barrier islands.
+  credit: Pamlico Sound and the Outer Banks, North Carolina. Sentinel-2, winter 2023-24. Contains modified Copernicus Sentinel data.
 region: Pamlico Sound, North Carolina
 data:
   - SWOT water surface elevation

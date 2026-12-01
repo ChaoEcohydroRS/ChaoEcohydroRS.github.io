@@ -8,6 +8,9 @@ summary: >-
   biomass map. I connect North Carolina's aerial canopy-height maps and satellite embeddings
   with remeasured Forest Inventory and Analysis plots to find out how small a gain can be measured.
 status: In progress
+image:
+  alt: Satellite view of forest, farmland, and oval Carolina bay lakes in Bladen County, North Carolina.
+  credit: Forest and Carolina bays in Bladen County, North Carolina. Sentinel-2, 2024. Contains modified Copernicus Sentinel data.
 presented:
   - 2026 FIA Science Symposium (oral presentation)
 region: North Carolina, statewide

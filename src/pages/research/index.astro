@@ -7,6 +7,36 @@ import { url } from '../../utils/paths';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const future = await getEntry('pages', 'future');
 const { Content: Future } = await render(future!);
+
+type Link = { label: string; href: string };
+type Card = {
+	id: string;
+	kicker: string;
+	title: string;
+	text: string;
+	image?: { alt: string; credit: string };
+	links: Link[];
+	more?: Link;
+};
+
+/** The two projects with their own pages come first, then the other ongoing work. */
+const ongoing: Card[] = [
+	...projects.map((project) => ({
+		id: project.id,
+		kicker: `${project.data.short} · ${project.data.status}`,
+		title: project.data.title,
+		text: project.data.summary,
+		image: project.data.image,
+		links: [],
+		more: { label: 'Read about this project', href: url(`/research/${project.id}/`) },
+	})),
+	...lines.filter((line) => line.group === 'ongoing'),
+];
+const published: Card[] = lines.filter((line) => line.group === 'published');
+const groups = [
+	{ id: 'ongoing', title: 'Ongoing projects', cards: ongoing, more: undefined },
+	{ id: 'published', title: 'Published work', cards: published, more: { label: 'Publications', href: url('/publications/') } },
+];
 ---
 
 <Base
@@ -17,59 +47,69 @@ const { Content: Future } = await render(future!);
 		<header class="page-head">
 			<h1>Research</h1>
 			<p class="lede">
-				I develop machine learning methods for satellite, airborne, and field data, and I test them on two
-				questions about eastern North Carolina: how forests change, and how water levels vary across coastal
-				bays.
+				I develop machine learning methods for satellite, airborne, and field data, and I use them to study
+				forests, wetlands, and coastal flooding, mostly in eastern North Carolina.
 			</p>
 		</header>
 
-		<section class="section" aria-labelledby="projects">
-			<div class="section__head">
-				<h2 id="projects">Current projects</h2>
-			</div>
-			<ul class="cards">
-				{
-					projects.map((project) => (
-						<li>
-							<article class="card">
-								<p class="card__kicker">
-									{project.data.short} · {project.data.status}
-								</p>
-								<h3>{project.data.title}</h3>
-								<p>{project.data.summary}</p>
-								<p>
-									<a href={url(`/research/${project.id}/`)}>Read about this project</a>
-								</p>
-							</article>
-						</li>
-					))
-				}
-			</ul>
-		</section>
+		{
+			groups.map((group) => (
+				<section class="section" aria-labelledby={group.id}>
+					<div class="section__head">
+						<h2 id={group.id}>{group.title}</h2>
+						{group.more && (
+							<a class="section__more" href={group.more.href}>
+								{group.more.label}
+							</a>
+						)}
+					</div>
+					<ul class="cards">
+						{group.cards.map((card) => (
+							<li>
+								<article class="card card--media">
+									{card.image && (
+										<figure class="card__media">
+											<img
+												src={url(`/research/${card.id}.webp`)}
+												alt={card.image.alt}
+												width="1200"
+												height="750"
+												loading="lazy"
+												decoding="async"
+											/>
+											<figcaption>{card.image.credit}</figcaption>
+										</figure>
+									)}
+									<div class="card__body">
+										<p class="card__kicker">{card.kicker}</p>
+										<h3>{card.title}</h3>
+										<p class="card__text">{card.text}</p>
+										{card.links.length > 0 && (
+											<ul class="link-list">
+												{card.links.map((l) => (
+													<li>
+														<a href={l.href}>{l.label}</a>
+													</li>
+												))}
+											</ul>
+										)}
+										{card.more && (
+											<p class="card__more">
+												<a href={card.more.href}>{card.more.label}</a>
+											</p>
+										)}
+									</div>
+								</article>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
 
-		<section class="section" aria-labelledby="lines">
-			<div class="section__head">
-				<h2 id="lines">Published work</h2>
-				<a class="section__more" href={url('/publications/')}>Publications</a>
-			</div>
-			<div class="two-col">
-				{
-					lines.map((line) => (
-						<article>
-							<h3>{line.title}</h3>
-							<p>{line.text}</p>
-							<ul class="link-list">
-								{line.links.map((l) => (
-									<li>
-										<a href={l.href}>{l.label}</a>
-									</li>
-								))}
-							</ul>
-						</article>
-					))
-				}
-			</div>
-		</section>
+		<p class="picture-note">
+			The pictures show each study area in public satellite or aerial imagery. They are not results.
+		</p>
 
 		<section class="section" aria-labelledby="future">
 			<div class="section__head">

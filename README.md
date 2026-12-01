@@ -32,7 +32,8 @@ npm run preview    # serve the production build
 | Publications | `src/data/publications.bib` (`selected = {home}` shows an entry on the homepage; `project = {<project file name>}` lists it on that project page) |
 | Talks page: conference presentations | `src/data/talks.json` (invited talks come from `cv.json`) |
 | CV page: appointments, education, funding, datasets, talks, service | `src/data/cv.json` |
-| "Published work" blocks on the Research page | `src/data/research-lines.json` |
+| Cards on the Research page without a page of their own ("group" is `ongoing` or `published`) | `src/data/research-lines.json` |
+| Pictures on the Research page cards | `public/research/<card id>.webp`, 1200 x 750. Alt text and credit are in `research-lines.json`, or in the `image` front matter of a project. `tools/research_images.py` makes them from public satellite and aerial imagery. To use your own photo or figure, replace the file and edit the alt text and credit. |
 | Colors, fonts, layout | `src/styles/global.css` |
 | The 3D figure | `src/scripts/terrain/scene.ts`, `src/components/TerrainFigure.astro` |
 

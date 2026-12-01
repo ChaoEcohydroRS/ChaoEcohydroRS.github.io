@@ -345,6 +345,58 @@ img {
 	font-weight: 600;
 }
 
+/* Cards with a picture on top (Research page). */
+.card--media {
+	padding: 0;
+	overflow: hidden;
+}
+
+.card__media {
+	margin: 0;
+}
+
+.card__media img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	border-bottom: 1px solid var(--rule);
+}
+
+.card__media figcaption {
+	padding: 0.45rem 1.5rem 0;
+	color: var(--muted);
+	font-size: 0.8rem;
+	line-height: 1.4;
+}
+
+.card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 1rem 1.5rem 1.3rem;
+}
+
+.card__body .card__text {
+	margin-top: 0;
+	margin-bottom: 0.9rem;
+	font-weight: 400;
+}
+
+.card__body .link-list {
+	margin: 0;
+}
+
+.card__body .card__more {
+	margin-top: auto;
+}
+
+.picture-note {
+	margin: 1.4rem 0 0;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
 .two-col {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
