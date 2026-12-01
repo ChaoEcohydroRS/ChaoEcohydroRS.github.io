@@ -9,8 +9,14 @@ summary: >-
   with remeasured Forest Inventory and Analysis plots to find out how small a gain can be measured.
 status: In progress
 image:
-  alt: Satellite view of forest, farmland, and oval Carolina bay lakes in Bladen County, North Carolina.
-  credit: Forest and Carolina bays in Bladen County, North Carolina. Sentinel-2, 2024. Contains modified Copernicus Sentinel data.
+  alt: >-
+    Video of a lidar point cloud of a managed forest, seen from above at a low angle. Each point
+    is colored by its height above the ground, so single tree crowns stand out, and a young
+    stand in the foreground is lower than the older trees behind it.
+  credit: >-
+    Managed forest in Bladen County, North Carolina. Airborne lidar points from the USGS 3D
+    Elevation Program, flown in January 2020, colored by height above the ground.
+  video: true
 presented:
   - 2026 FIA Science Symposium (oral presentation)
 region: North Carolina, statewide

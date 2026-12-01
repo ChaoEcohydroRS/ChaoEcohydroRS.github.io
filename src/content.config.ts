@@ -27,7 +27,14 @@ const projects = defineCollection({
 			/** Optional figure: a file next to the Markdown file, plus alt text and a caption. */
 			figure: z.object({ src: image(), alt: z.string(), caption: z.string() }).optional(),
 			/** Picture on the project card: public/research/<file name of this project>.webp. */
-			image: z.object({ alt: z.string(), credit: z.string(), animated: z.boolean().optional() }).optional(),
+			image: z
+				.object({
+					alt: z.string(),
+					credit: z.string(),
+					animated: z.boolean().optional(),
+					video: z.boolean().optional(),
+				})
+				.optional(),
 			links: z.array(link).default([]),
 		}),
 });

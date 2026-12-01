@@ -15,6 +15,7 @@ const TYPES = {
 	'.webp': 'image/webp',
 	'.png': 'image/png',
 	'.gif': 'image/gif',
+	'.mp4': 'video/mp4',
 	'.jpg': 'image/jpeg',
 	'.woff2': 'font/woff2',
 	'.woff': 'font/woff',

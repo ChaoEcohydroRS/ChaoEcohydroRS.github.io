@@ -1,7 +1,7 @@
 """Make the pictures shown on the Research page from public satellite and aerial imagery.
 
 Each picture is a view of a study area, drawn by Google Earth Engine. They illustrate where a
-project works. They are not results. This script makes the seven still pictures.
+project works. They are not results. This script makes the six still pictures.
 
 Requirements: an Earth Engine account and Cloud project, and
     pip install earthengine-api pillow requests
@@ -13,8 +13,8 @@ Usage:
 
 Pictures are written to public/research/ as WebP, 1200 x 750 pixels.
 
-The two animated pictures on the page have their own scripts in this folder:
-florence_animation.py and noreaster_animation.py.
+The two animated pictures and the video on the page have their own scripts in this folder:
+florence_animation.py, noreaster_animation.py and lidar_flyover.py.
 """
 import argparse
 import io
@@ -76,9 +76,6 @@ def naip(region, start, end):
 
 
 SCENES = {
-    # Carolina bays and managed pine forest in Bladen County, North Carolina
-    "forest-biomass-change": lambda: (
-        lambda r: (r, sentinel2(r, "2024-05-01", "2024-10-01", ["B4", "B3", "B2"], 150, 1900)))(frame(-78.57, 34.68, 46)),
     # Lower Roanoke River floodplain in winter, near-infrared composite (flooded forest is dark)
     "forested-wetlands-nisar": lambda: (
         lambda r: (r, sentinel2(r, "2024-01-01", "2024-03-20", ["B8", "B4", "B3"], 200, 3200)))(frame(-76.93, 35.93, 44)),

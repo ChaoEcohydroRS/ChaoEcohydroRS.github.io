@@ -14,8 +14,11 @@ type Card = {
 	kicker: string;
 	title: string;
 	text: string;
-	/** An animated picture also has a still frame, `<id>_still.webp`, for visitors who ask for reduced motion. */
-	image?: { alt: string; credit: string; animated?: boolean };
+	/**
+	 * An animated picture also has a still frame, `<id>_still.webp`, for visitors who ask for reduced motion.
+	 * A video is `<id>.mp4`, and `<id>.webp` is the frame shown before it plays.
+	 */
+	image?: { alt: string; credit: string; animated?: boolean; video?: boolean };
 	links: Link[];
 	more?: Link;
 };
@@ -70,22 +73,39 @@ const groups = [
 								<article class="card card--media">
 									{card.image && (
 										<figure class="card__media">
-											<picture>
-												{card.image.animated && (
-													<source
-														media="(prefers-reduced-motion: reduce)"
-														srcset={url(`/research/${card.id}_still.webp`)}
-													/>
-												)}
-												<img
-													src={url(`/research/${card.id}.webp`)}
-													alt={card.image.alt}
+											{card.image.video ? (
+												<video
+													poster={url(`/research/${card.id}.webp`)}
 													width="1200"
 													height="750"
-													loading="lazy"
-													decoding="async"
-												/>
-											</picture>
+													aria-label={card.image.alt}
+													preload="none"
+													muted
+													loop
+													playsinline
+													controls
+													data-autoplay
+												>
+													<source src={url(`/research/${card.id}.mp4`)} type="video/mp4" />
+												</video>
+											) : (
+												<picture>
+													{card.image.animated && (
+														<source
+															media="(prefers-reduced-motion: reduce)"
+															srcset={url(`/research/${card.id}_still.webp`)}
+														/>
+													)}
+													<img
+														src={url(`/research/${card.id}.webp`)}
+														alt={card.image.alt}
+														width="1200"
+														height="750"
+														loading="lazy"
+														decoding="async"
+													/>
+												</picture>
+											)}
 											<figcaption>
 												{card.image.credit}
 												{card.image.animated && (
@@ -125,8 +145,9 @@ const groups = [
 
 		<p class="picture-note">
 			The animation of Hurricane Florence shows published flood maps. The animation of the nor'easter
-			shows NOAA's forecast model and reanalysis wind, both public products. The other pictures show each
-			study area in public satellite or aerial imagery. They are not results.
+			shows NOAA's forecast model and reanalysis wind, and the lidar video shows USGS survey points, all
+			public products. The other pictures show each study area in public satellite or aerial imagery.
+			They are not results.
 		</p>
 
 		<section class="section" aria-labelledby="future">
@@ -139,3 +160,31 @@ const groups = [
 		</section>
 	</div>
 </Base>
+
+<script>
+	// A card video plays while it is on screen. Visitors who ask for reduced motion keep the still
+	// frame and the player controls, as do browsers without this script.
+	const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	if (videos.length > 0 && !reduced && 'IntersectionObserver' in window) {
+		const watcher = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const video = entry.target as HTMLVideoElement;
+					if (entry.isIntersecting) {
+						video.play().catch(() => {
+							video.controls = true;
+						});
+					} else {
+						video.pause();
+					}
+				}
+			},
+			{ threshold: 0.25 },
+		);
+		for (const video of videos) {
+			video.controls = false;
+			watcher.observe(video);
+		}
+	}
+</script>

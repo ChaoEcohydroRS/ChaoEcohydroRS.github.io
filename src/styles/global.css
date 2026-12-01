@@ -355,9 +355,11 @@ img {
 	margin: 0;
 }
 
-.card__media img {
+.card__media img,
+.card__media video {
 	display: block;
 	width: 100%;
+	height: auto;
 	aspect-ratio: 16 / 10;
 	object-fit: cover;
 	border-bottom: 1px solid var(--rule);
