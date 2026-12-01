@@ -442,7 +442,8 @@ img {
 }
 
 /* Shown only with reduced motion, when the figure is a still frame. */
-.prose figure .play {
+.prose figure .play,
+.card__media .play {
 	display: none;
 }
 
@@ -989,7 +990,8 @@ img {
 		transition: none;
 	}
 
-	.prose figure .play {
+	.prose figure .play,
+	.card__media .play {
 		display: inline;
 	}
 }

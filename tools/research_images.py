@@ -1,7 +1,7 @@
 """Make the pictures shown on the Research page from public satellite and aerial imagery.
 
 Each picture is a view of a study area, drawn by Google Earth Engine. They illustrate where a
-project works. They are not results.
+project works. They are not results. This script makes the seven still pictures.
 
 Requirements: an Earth Engine account and Cloud project, and
     pip install earthengine-api pillow requests
@@ -12,6 +12,9 @@ Usage:
     python3 tools/research_images.py --project YOUR_CLOUD_PROJECT --only ghost-forests
 
 Pictures are written to public/research/ as WebP, 1200 x 750 pixels.
+
+The two animated pictures on the page have their own scripts in this folder:
+florence_animation.py and noreaster_animation.py.
 """
 import argparse
 import io
@@ -72,23 +75,10 @@ def naip(region, start, end):
             .mosaic().select(["R", "G", "B"]).visualize(min=20, max=215, gamma=1.1))
 
 
-def florence_flood(region):
-    """Sentinel-1 radar before and after Hurricane Florence. Newly flooded land shows in red."""
-    radar = (ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(region)
-             .filter(ee.Filter.eq("instrumentMode", "IW"))
-             .filter(ee.Filter.listContains("transmitterReceiverPolarisation", "VV")).select("VV"))
-    before = radar.filterDate("2018-08-01", "2018-09-10").median()
-    after = radar.filterDate("2018-09-14", "2018-09-26").min()
-    return ee.Image.cat([before, after, after]).visualize(min=-20, max=-4)
-
-
 SCENES = {
     # Carolina bays and managed pine forest in Bladen County, North Carolina
     "forest-biomass-change": lambda: (
         lambda r: (r, sentinel2(r, "2024-05-01", "2024-10-01", ["B4", "B3", "B2"], 150, 1900)))(frame(-78.57, 34.68, 46)),
-    # Pamlico Sound and the Outer Banks
-    "pamlico-sound-water-levels": lambda: (
-        lambda r: (r, sentinel2(r, "2023-10-01", "2024-04-01", ["B4", "B3", "B2"], 150, 1700, cloud=5)))(frame(-76.20, 35.25, 190)),
     # Lower Roanoke River floodplain in winter, near-infrared composite (flooded forest is dark)
     "forested-wetlands-nisar": lambda: (
         lambda r: (r, sentinel2(r, "2024-01-01", "2024-03-20", ["B8", "B4", "B3"], 200, 3200)))(frame(-76.93, 35.93, 44)),
@@ -98,9 +88,6 @@ SCENES = {
     # Sediment over the shoals at Cape Lookout
     "coastal-water-clarity": lambda: (
         lambda r: (r, sentinel2(r, "2023-01-01", "2024-12-31", ["B4", "B3", "B2"], 150, 1500, cloud=3, clearest=True)))(frame(-76.52, 34.60, 40)),
-    # Northeast Cape Fear River after Hurricane Florence
-    "florence-flood-mapping": lambda: (
-        lambda r: (r, florence_flood(r)))(frame(-77.85, 34.50, 60)),
     # Forest, marsh and open water at the shore of the Alligator River National Wildlife Refuge
     "ghost-forests": lambda: (
         lambda r: (r, naip(r, "2022-01-01", "2023-01-01")))(frame(-75.745, 35.775, 2.4)),

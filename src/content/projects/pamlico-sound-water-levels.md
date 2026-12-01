@@ -8,8 +8,15 @@ summary: >-
   gauges to test a nearest-gauge estimate on satellite passes withheld from the analysis.
 status: In progress
 image:
-  alt: Satellite view of Pamlico Sound, its river estuaries, and the Outer Banks barrier islands.
-  credit: Pamlico Sound and the Outer Banks, North Carolina. Sentinel-2, winter 2023-24. Contains modified Copernicus Sentinel data.
+  alt: >-
+    Animated map of Pamlico Sound during a nor'easter in September 2026. As the northerly wind
+    strengthens, the modeled water level rises at the southwestern end of the sound and falls
+    behind the Outer Banks.
+  credit: >-
+    Pamlico Sound, North Carolina, September 22 to 27, 2026, during a nor'easter. Colors are the
+    storm surge forecast by NOAA's STOFS-2D-Global model. Arrows are the ERA5 wind. Contains
+    modified Copernicus Climate Change Service information and modified Copernicus Sentinel data.
+  animated: true
 region: Pamlico Sound, North Carolina
 data:
   - SWOT water surface elevation

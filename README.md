@@ -33,7 +33,8 @@ npm run preview    # serve the production build
 | Talks page: conference presentations | `src/data/talks.json` (invited talks come from `cv.json`) |
 | CV page: appointments, education, funding, datasets, talks, service | `src/data/cv.json` |
 | Cards on the Research page without a page of their own ("group" is `ongoing` or `published`) | `src/data/research-lines.json` |
-| Pictures on the Research page cards | `public/research/<card id>.webp`, 1200 x 750. Alt text and credit are in `research-lines.json`, or in the `image` front matter of a project. `tools/research_images.py` makes them from public satellite and aerial imagery. To use your own photo or figure, replace the file and edit the alt text and credit. |
+| Pictures on the Research page cards | `public/research/<card id>.webp`, 1200 x 750. Alt text and credit are in `research-lines.json`, or in the `image` front matter of a project. `tools/research_images.py` makes the still pictures from public satellite and aerial imagery. To use your own photo or figure, replace the file and edit the alt text and credit. |
+| Animations on the Research page cards | A card with `"animated": true` in its `image` shows an animated WebP, and `<card id>_still.webp` to visitors who ask for reduced motion. `tools/florence_animation.py` makes the Hurricane Florence one from the published flood maps. `tools/noreaster_animation.py` makes the Pamlico Sound one from NOAA's STOFS-2D-Global forecasts and ERA5 wind. Each script lists its data sources at the top. |
 | Colors, fonts, layout | `src/styles/global.css` |
 | The 3D figure | `src/scripts/terrain/scene.ts`, `src/components/TerrainFigure.astro` |
 

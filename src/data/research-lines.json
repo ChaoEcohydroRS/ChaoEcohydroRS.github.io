@@ -49,8 +49,9 @@
     "title": "Flood mapping with radar during Hurricane Florence",
     "text": "Repeat-pass L-band airborne radar (UAVSAR) mapped how flood extent changed from day to day during Hurricane Florence in 2018.",
     "image": {
-      "alt": "Radar change image of the Northeast Cape Fear River region after Hurricane Florence. Newly flooded land shows in red.",
-      "credit": "Northeast Cape Fear River region. Sentinel-1 radar before and after Hurricane Florence, September 2018, with newly flooded land in red. Contains modified Copernicus Sentinel data."
+      "alt": "Animated map of the Northeast Cape Fear River floodplain in North Carolina on five days after Hurricane Florence. The flooded area shrinks by more than half between September 18 and 23, 2018.",
+      "credit": "Northeast Cape Fear River, North Carolina, September 18 to 23, 2018. Dark blue is water and flooded land on each UAVSAR flight. Light blue was flooded on an earlier flight. Flood maps from the paper below. Background: Sentinel-2, contains modified Copernicus Sentinel data.",
+      "animated": true
     },
     "links": [
       { "label": "Paper (Water Resources Research, 2022)", "href": "https://doi.org/10.1029/2021WR030606" },

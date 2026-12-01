@@ -14,7 +14,8 @@ type Card = {
 	kicker: string;
 	title: string;
 	text: string;
-	image?: { alt: string; credit: string };
+	/** An animated picture also has a still frame, `<id>_still.webp`, for visitors who ask for reduced motion. */
+	image?: { alt: string; credit: string; animated?: boolean };
 	links: Link[];
 	more?: Link;
 };
@@ -69,15 +70,30 @@ const groups = [
 								<article class="card card--media">
 									{card.image && (
 										<figure class="card__media">
-											<img
-												src={url(`/research/${card.id}.webp`)}
-												alt={card.image.alt}
-												width="1200"
-												height="750"
-												loading="lazy"
-												decoding="async"
-											/>
-											<figcaption>{card.image.credit}</figcaption>
+											<picture>
+												{card.image.animated && (
+													<source
+														media="(prefers-reduced-motion: reduce)"
+														srcset={url(`/research/${card.id}_still.webp`)}
+													/>
+												)}
+												<img
+													src={url(`/research/${card.id}.webp`)}
+													alt={card.image.alt}
+													width="1200"
+													height="750"
+													loading="lazy"
+													decoding="async"
+												/>
+											</picture>
+											<figcaption>
+												{card.image.credit}
+												{card.image.animated && (
+													<a class="play" href={url(`/research/${card.id}.webp`)}>
+														Play the animation
+													</a>
+												)}
+											</figcaption>
 										</figure>
 									)}
 									<div class="card__body">
@@ -108,7 +124,9 @@ const groups = [
 		}
 
 		<p class="picture-note">
-			The pictures show each study area in public satellite or aerial imagery. They are not results.
+			The animation of Hurricane Florence shows published flood maps. The animation of the nor'easter
+			shows NOAA's forecast model and reanalysis wind, both public products. The other pictures show each
+			study area in public satellite or aerial imagery. They are not results.
 		</p>
 
 		<section class="section" aria-labelledby="future">
