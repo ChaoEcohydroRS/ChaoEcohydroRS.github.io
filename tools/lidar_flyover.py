@@ -45,7 +45,7 @@ ORBIT_RADIUS, CAMERA_HEIGHT = 330.0, 105.0      # meters from the target on the 
 SWAY, LIFT = 14.0, 18.0             # the camera circles: degrees to each side of due south, meters up and down
 SECONDS, FPS = 8, 24                # one circle, which ends where it began, so the video loops
 VIDEO_SIZE, QUALITY = (960, 600), 31            # size of the video and its x264 quality (lower is better and larger)
-TOP_HEIGHT = 26.0                   # meters above ground at the top of the color scale
+TOP_HEIGHT = 20.0                   # meters above ground at the top of the color scale; taller points take the top color
 POINT_M = 0.26                      # drawn size of a point on the ground, meters
 FOG_FROM, FOG_TO = 330.0, 1150.0    # points fade into the background between these distances
 SHADING = 45.0                      # strength of the depth shading that separates the crowns
@@ -219,8 +219,8 @@ def font(size):
     return ImageFont.load_default(size)
 
 
-def legend():
-    """The color scale, bottom right."""
+def legend(taller):
+    """The color scale, bottom right. `taller` says that some points are above the top of the scale."""
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
     text, bar_w, bar_h = font(28), 330, 22
@@ -232,7 +232,7 @@ def legend():
     ramp = np.stack([np.interp(position, np.arange(len(PALETTE)), PALETTE[:, k]) for k in range(3)], axis=-1)
     overlay.paste(Image.fromarray(ramp[None].repeat(bar_h, axis=0).astype("uint8")), (left, top))
     for value in (0, TOP_HEIGHT / 2, TOP_HEIGHT):
-        name = f"{value:g}"
+        name = f"{value:g}" + ("+" if taller and value == TOP_HEIGHT else "")
         x = left + value / TOP_HEIGHT * bar_w
         draw.text((x - draw.textlength(name, font=text) / 2, top + bar_h + 6), name, font=text, fill=(255, 255, 255, 255))
     return overlay
@@ -294,7 +294,9 @@ def main():
     print(f"relief of the ground {np.ptp(floor[keep]):.1f} m; vegetation taller than 2 m: median {tall[0]:.1f} m, "
           f"95th percentile {tall[1]:.1f} m, tallest {tall[2]:.1f} m")
     points = np.stack([x, y, z - np.median(floor)], axis=1).astype("float32")
-    colors, sky, key = point_colors(height, kind), background(), legend()
+    above = float((height > TOP_HEIGHT).mean())
+    print(f"{100 * above:.1f}% of the points are above the top of the color scale ({TOP_HEIGHT:g} m)")
+    colors, sky, key = point_colors(height, kind), background(), legend(above > 0.001)
 
     def frame(position):
         turn = 2 * math.pi * position
