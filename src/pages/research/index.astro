@@ -1,16 +1,20 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import TerrainFigure from '../../components/TerrainFigure.astro';
 import lines from '../../data/research-lines.json';
+import themes from '../../data/themes.json';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../utils/paths';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const future = await getEntry('pages', 'future');
-const { Content: Future } = await render(future!);
+const projectHref = (id: string) => url(`/research/${id}/`);
+const [biomass, water] = projects;
 
 type Link = { label: string; href: string };
 type Card = {
 	id: string;
+	theme: string;
+	group: string;
 	kicker: string;
 	title: string;
 	text: string;
@@ -23,52 +27,61 @@ type Card = {
 	more?: Link;
 };
 
-/** The two projects with their own pages come first, then the other ongoing work. */
-const ongoing: Card[] = [
+/** In each theme: the projects with their own pages, then the other ongoing work, then published work. */
+const cards: Card[] = [
 	...projects.map((project) => ({
 		id: project.id,
+		theme: project.data.theme,
+		group: 'ongoing',
 		kicker: `${project.data.short} · ${project.data.status}`,
 		title: project.data.title,
 		text: project.data.summary,
 		image: project.data.image,
 		links: [],
-		more: { label: 'Read about this project', href: url(`/research/${project.id}/`) },
+		more: { label: 'Read about this project', href: projectHref(project.id) },
 	})),
 	...lines.filter((line) => line.group === 'ongoing'),
+	...lines.filter((line) => line.group === 'published'),
 ];
-const published: Card[] = lines.filter((line) => line.group === 'published');
-const groups = [
-	{ id: 'ongoing', title: 'Ongoing projects', cards: ongoing, more: undefined },
-	{ id: 'published', title: 'Published work', cards: published, more: { label: 'Publications', href: url('/publications/') } },
-];
+const sections = themes.map((theme) => ({ ...theme, cards: cards.filter((card) => card.theme === theme.id) }));
 ---
 
 <Base
 	title="Research"
-	description="Research of Chao Wang: forest biomass change, coastal water levels, flood mapping, ghost forests, and wetland remote sensing."
+	description="Research of Chao Wang in three themes: GeoAI and multi-sensor fusion, coastal processes, and precision forestry."
 >
 	<div class="wrap">
-		<header class="page-head">
-			<h1>Research</h1>
-			<p class="lede">
-				I develop machine learning methods for satellite, airborne, and field data, and I use them to study
-				forests, wetlands, and coastal flooding, mostly in eastern North Carolina.
-			</p>
+		<header class="page-head research-head">
+			<div>
+				<h1>Research</h1>
+				<p class="lede">
+					I develop machine learning methods for satellite, airborne, and field data, and I use them to study
+					forests, wetlands, and coastal flooding, mostly in eastern North Carolina.
+				</p>
+				<nav class="theme-index" aria-label="Research themes">
+					<ul>
+						{
+							sections.map((section) => (
+								<li>
+									<a href={`#${section.id}`}>{section.title}</a>
+								</li>
+							))
+						}
+					</ul>
+				</nav>
+			</div>
+			<TerrainFigure biomassHref={projectHref(biomass.id)} waterHref={projectHref(water.id)} />
 		</header>
 
 		{
-			groups.map((group) => (
-				<section class="section" aria-labelledby={group.id}>
+			sections.map((section) => (
+				<section class="section" aria-labelledby={section.id}>
 					<div class="section__head">
-						<h2 id={group.id}>{group.title}</h2>
-						{group.more && (
-							<a class="section__more" href={group.more.href}>
-								{group.more.label}
-							</a>
-						)}
+						<h2 id={section.id}>{section.title}</h2>
 					</div>
+					<p class="section__lede">{section.text}</p>
 					<ul class="cards">
-						{group.cards.map((card) => (
+						{section.cards.map((card) => (
 							<li>
 								<article class="card card--media">
 									{card.image && (
@@ -139,6 +152,12 @@ const groups = [
 							</li>
 						))}
 					</ul>
+					<div class="next">
+						<p class="next__label">Next</p>
+						<p>
+							<strong>{section.next.title}</strong> {section.next.text}
+						</p>
+					</div>
 				</section>
 			))
 		}
@@ -149,15 +168,6 @@ const groups = [
 			public products. The other pictures show each study area in public satellite or aerial imagery.
 			They are not results.
 		</p>
-
-		<section class="section" aria-labelledby="future">
-			<div class="section__head">
-				<h2 id="future">Future research</h2>
-			</div>
-			<div class="prose">
-				<Future />
-			</div>
-		</section>
 	</div>
 </Base>
 

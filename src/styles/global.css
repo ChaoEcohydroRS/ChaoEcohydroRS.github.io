@@ -203,14 +203,18 @@ img {
 /* ---------------------------------------------------------------- home */
 .hero {
 	display: grid;
-	grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
-	gap: clamp(1.5rem, 3.5vw, 3rem);
-	align-items: center;
-	padding-block: clamp(1.6rem, 4vw, 3rem) 1rem;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+	gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+	align-items: end;
+	padding-block: clamp(1.6rem, 4vw, 2.8rem) clamp(1.4rem, 3vw, 2.2rem);
+}
+
+.hero h1 {
+	margin-bottom: 0.35em;
 }
 
 .hero__role {
-	margin: 0 0 1.1rem;
+	margin: 0;
 	color: var(--muted);
 	font-size: 1.02rem;
 	line-height: 1.45;
@@ -226,7 +230,124 @@ img {
 	font-family: var(--serif);
 	font-size: clamp(1.2rem, 1.9vw, 1.42rem);
 	line-height: 1.42;
-	margin-bottom: 1.3rem;
+	margin-bottom: 1.1rem;
+}
+
+/* The three research themes under the name, each a tile that links to its part of the Research page. */
+.themes {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: var(--card);
+	border: 1px solid var(--rule);
+	border-radius: 8px;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.tile:hover,
+.tile.is-active {
+	border-color: var(--pine);
+	box-shadow: 0 6px 18px rgb(34 48 43 / 0.12);
+}
+
+.tile:has(a:focus-visible) {
+	outline: 2px solid var(--amber);
+	outline-offset: 3px;
+}
+
+.tile__media {
+	position: relative;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background: var(--paper-deep);
+	border-bottom: 1px solid var(--rule);
+}
+
+.tile__media img,
+.tile__media video {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.tile__over {
+	opacity: 0;
+	transition: opacity 0.4s ease;
+}
+
+.tile:hover .tile__over,
+.tile.is-active .tile__over {
+	opacity: 1;
+}
+
+.tile__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 1rem 1.3rem 1.15rem;
+}
+
+.tile h3 {
+	margin-bottom: 0.5rem;
+	font-size: 1.26rem;
+}
+
+.tile h3 a {
+	color: var(--ink);
+	text-decoration: none;
+}
+
+/* The whole tile follows the heading link. */
+.tile h3 a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.tile:hover h3 a {
+	color: var(--pine-dark);
+	text-decoration: underline;
+}
+
+.tile__body p {
+	margin: 0 0 0.8rem;
+	font-size: 0.98rem;
+}
+
+.tile__body .tile__more {
+	margin: auto 0 0;
+	color: var(--pine);
+	font-weight: 600;
+}
+
+.tile__more::after {
+	content: ' \2192';
+}
+
+.hover-only {
+	display: none;
+}
+
+@media (hover: hover) {
+	.hover-only {
+		display: inline;
+	}
 }
 
 .hero__links {
@@ -307,9 +428,49 @@ img {
 	font-weight: 600;
 }
 
+.section__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.2rem 1.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-weight: 600;
+}
+
+.section__lede {
+	max-width: var(--measure);
+	margin: -0.2rem 0 1.3rem;
+	color: var(--muted);
+	font-size: 1.05rem;
+}
+
+/* The next step in a research theme, under its cards. */
+.next {
+	max-width: 60rem;
+	margin-top: 1.3rem;
+	padding: 0.9rem 1.3rem 1rem;
+	background: var(--card);
+	border-left: 3px solid var(--pine);
+	border-radius: 0 8px 8px 0;
+}
+
+.next p {
+	margin: 0;
+}
+
+.next .next__label {
+	margin-bottom: 0.3rem;
+	color: var(--slate);
+	font-size: 0.86rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
 .cards {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
 	gap: 1.2rem;
 	margin: 0;
 	padding: 0;
@@ -449,48 +610,24 @@ img {
 	display: none;
 }
 
-.contact address {
+.site-footer address {
+	margin: 0 0 0.4rem;
 	font-style: normal;
 }
 
-.about {
+.about--portrait {
 	display: grid;
-	grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr) auto;
 	gap: 1.5rem clamp(2rem, 5vw, 4rem);
 	align-items: start;
 }
 
-.about__side h3 {
-	margin: 0 0 0.5rem;
-	color: var(--slate);
-	font-family: var(--sans);
-	font-size: 0.86rem;
-	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-
-.about__side ul {
-	margin: 0 0 1.4rem;
-	padding-left: 1.15rem;
-}
-
-.about__side li {
-	margin-bottom: 0.3rem;
-}
-
-.about__education {
-	padding-left: 0 !important;
-	list-style: none;
-}
-
 .about__portrait {
 	display: block;
-	width: min(100%, 13rem);
+	width: min(100%, 11rem);
 	height: auto;
 	aspect-ratio: 1;
 	object-fit: cover;
-	margin-bottom: 1.4rem;
 	border-radius: 8px;
 	border: 1px solid var(--rule);
 }
@@ -519,6 +656,45 @@ img {
 	font-size: clamp(1.15rem, 1.8vw, 1.32rem);
 	line-height: 1.45;
 	margin-bottom: 0;
+}
+
+/* Research page: introduction and theme links beside the schematic figure. */
+.research-head {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+	align-items: center;
+	max-width: none;
+}
+
+.theme-index ul {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.45rem;
+	margin: 1.3rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.theme-index a {
+	display: inline-block;
+	padding: 0.2rem 0.8rem;
+	border: 1px solid var(--rule);
+	border-radius: 999px;
+	background: var(--card);
+	color: var(--pine-dark);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.theme-index a:hover {
+	background: rgb(47 93 80 / 0.1);
+}
+
+.theme-index a::after {
+	content: ' \2193';
+	color: var(--muted);
 }
 
 .facts {
@@ -950,12 +1126,14 @@ img {
 
 /* ---------------------------------------------------------------- small screens */
 @media (max-width: 899px) {
-	.hero {
+	.hero,
+	.research-head,
+	.themes {
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
 	}
 
-	.about {
+	.about--portrait {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
@@ -988,8 +1166,14 @@ img {
 		scroll-behavior: auto;
 	}
 
-	.terrain__still {
+	.terrain__still,
+	.tile,
+	.tile__over {
 		transition: none;
+	}
+
+	.hover-only {
+		display: none;
 	}
 
 	.prose figure .play,

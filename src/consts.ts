@@ -5,9 +5,9 @@ export const SITE = {
 	role: 'Research Assistant Professor',
 	department: 'Department of Earth, Marine and Environmental Sciences',
 	institution: 'University of North Carolina at Chapel Hill',
-	lead: 'I use satellites, field data, and machine learning to measure how forests change and how water levels vary across coastal bays.',
+	lead: 'I develop GeoAI methods that combine satellite, airborne, and field data, and I apply them to coastal processes and precision forestry in the southeastern United States.',
 	description:
-		'Chao Wang is a Research Assistant Professor at UNC-Chapel Hill working on GeoAI, forest biomass, and coastal water levels with satellite and field data.',
+		'Chao Wang is a Research Assistant Professor at UNC-Chapel Hill working on GeoAI, coastal processes, and precision forestry with satellite, airborne, and field data.',
 };
 
 export const NAV = [
@@ -16,7 +16,6 @@ export const NAV = [
 	{ label: 'Talks', href: '/talks/' },
 	{ label: 'Teaching', href: '/teaching/' },
 	{ label: 'CV', href: '/cv/' },
-	{ label: 'Contact', href: '/#contact' },
 ];
 
 export const CONTACT = {
@@ -37,7 +36,7 @@ export const CV_PDF = '/files/Chao-Wang-CV.pdf';
 
 /**
  * A portrait photo. Save it as public/images/portrait.jpg and it appears in the About
- * section of the homepage; until then the section is shown without a photo.
+ * section of the homepage. Until then the section is shown without a photo.
  */
 export const PORTRAIT = '/images/portrait.jpg';
 

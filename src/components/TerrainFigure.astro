@@ -1,6 +1,6 @@
 ---
-// The homepage figure. Without JavaScript the switch still swaps the two stills (CSS only);
-// the 3D model is loaded only when the visitor asks for it.
+// The schematic figure at the top of the Research page. Without JavaScript the switch still swaps
+// the two stills (CSS only). The 3D model is loaded only when the visitor asks for it.
 import { url } from '../utils/paths';
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 const { biomassHref, waterHref } = Astro.props;
 const src = (view: string, width: number) => url(`/figure/${view}-${width}.webp`);
 const srcset = (view: string) => `${src(view, 800)} 800w, ${src(view, 1600)} 1600w`;
-const sizes = '(min-width: 1180px) 720px, (min-width: 900px) 62vw, 100vw';
+const sizes = '(min-width: 1180px) 640px, (min-width: 900px) 56vw, 100vw';
 ---
 
 <figure class="terrain" id="terrain-figure" data-view="observations">

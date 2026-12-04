@@ -1,17 +1,20 @@
 ---
 import { CONTACT, PROFILES, SITE } from '../consts';
+import { url } from '../utils/paths';
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" id="contact">
 	<div class="wrap site-footer__inner">
 		<p>
 			{SITE.name} · {SITE.department}, {SITE.institution}
 		</p>
+		<address>{CONTACT.addressLines.join(', ')}</address>
 		<ul class="inline-list">
 			<li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
 			{PROFILES.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+			<li><a href={url('/cv/')}>Curriculum vitae</a></li>
 		</ul>
-		<p class="site-footer__note">© {year} {SITE.name}. The homepage figure is a schematic and does not show measured data.</p>
+		<p class="site-footer__note">© {year} {SITE.name}. The 3D model of eastern North Carolina is a schematic and does not show measured data.</p>
 	</div>
 </footer>

@@ -1,5 +1,5 @@
 /**
- * Render the homepage figure to still images, one per view.
+ * Render the schematic figure on the Research page to still images, one per view.
  *
  *   npm run stills
  *

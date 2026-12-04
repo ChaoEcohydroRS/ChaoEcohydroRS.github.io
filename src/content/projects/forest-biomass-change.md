@@ -2,6 +2,7 @@
 order: 1
 title: Can we measure gradual biomass gains as reliably as losses from a harvest?
 short: Forest biomass
+theme: forestry
 summary: >-
   A harvest removes most of a stand's biomass in one season, and almost any map detects it.
   A growing pine stand adds a few percent a year, which is smaller than the error of a typical

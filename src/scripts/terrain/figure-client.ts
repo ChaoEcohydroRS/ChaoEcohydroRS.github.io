@@ -1,5 +1,5 @@
 /**
- * Progressive enhancement for the homepage figure.
+ * Progressive enhancement for the schematic figure on the Research page.
  *
  * Base behaviour (no script): two stills and a CSS-only switch.
  * With script: the switch also sets data-view (for browsers without :has()), and a

@@ -2,6 +2,7 @@
 order: 2
 title: When does a shoreline gauge stop representing water levels farther into Pamlico Sound?
 short: Coastal water levels
+theme: coastal
 summary: >-
   Wind pushes water across the shallow sound and tilts its surface, so the level at a gauge on
   one shore can differ from the level tens of kilometers away. I use SWOT observations and NOAA

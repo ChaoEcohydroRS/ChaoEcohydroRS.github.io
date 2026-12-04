@@ -14,6 +14,8 @@ const projects = defineCollection({
 			title: z.string(),
 			/** Short name used in navigation and in the homepage figure links. */
 			short: z.string(),
+			/** Research theme the project belongs to, one of the ids in src/data/themes.json. */
+			theme: z.enum(['geoai', 'coastal', 'forestry']),
 			summary: z.string(),
 			status: z.string(),
 			region: z.string(),
@@ -39,7 +41,7 @@ const projects = defineCollection({
 		}),
 });
 
-/** Free-standing pages written in Markdown (teaching, future research). */
+/** Free-standing pages written in Markdown (about, teaching). */
 const pages = defineCollection({
 	loader: glob({ base: './src/content/pages', pattern: '**/*.md' }),
 	schema: z.object({ title: z.string(), description: z.string(), interests: z.array(z.string()).optional() }),

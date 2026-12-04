@@ -1,34 +1,41 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import PublicationList from '../components/PublicationList.astro';
-import TerrainFigure from '../components/TerrainFigure.astro';
-import { CONTACT, CV_PDF, PORTRAIT, PROFILES, SITE } from '../consts';
-import cv from '../data/cv.json';
+import { CV_PDF, PORTRAIT, SITE } from '../consts';
+import lines from '../data/research-lines.json';
+import themes from '../data/themes.json';
 import Base from '../layouts/Base.astro';
 import { publications } from '../lib/bibtex';
 import { cvPdfExists, portraitExists } from '../lib/cv';
 import { url } from '../utils/paths';
 
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const projectHref = (id: string) => url(`/research/${id}/`);
-const [biomass, water] = projects;
-const future = await getEntry('pages', 'future');
-const { Content: Future } = await render(future!);
+const projects = await getCollection('projects');
+const project = (id: string) => projects.find((p) => p.id === id)!;
 const featured = publications.filter((p) => p.home);
 const about = await getEntry('pages', 'about');
 const { Content: About } = await render(about!);
+
+const themeHref = (id: string) => url(`/research/#${id}`);
+const themeLabels = Object.fromEntries(themes.map((t) => [t.id, { label: t.title, href: themeHref(t.id) }]));
+const count = (id: string) => projects.filter((p) => p.data.theme === id).length + lines.filter((l) => l.theme === id).length;
+
+// The picture on each theme tile. The coastal and forestry tiles move only while the pointer is on them.
+const coastal = project('pamlico-sound-water-levels');
+const forest = project('forest-biomass-change');
 ---
 
 <Base>
 	<div class="wrap">
 		<section class="hero" aria-labelledby="name">
-			<div class="hero__text">
+			<div>
 				<h1 id="name">{SITE.name}</h1>
 				<p class="hero__role">
 					<strong>{SITE.role}</strong>
 					{SITE.department}<br />
 					{SITE.institution}
 				</p>
+			</div>
+			<div>
 				<p class="hero__lead">{SITE.lead}</p>
 				<ul class="hero__links">
 					<li><a class="button" href={url('/research/')}>Research</a></li>
@@ -48,53 +55,73 @@ const { Content: About } = await render(about!);
 					</li>
 				</ul>
 			</div>
-			<TerrainFigure biomassHref={projectHref(biomass.id)} waterHref={projectHref(water.id)} />
 		</section>
 
-		<section class="section" aria-labelledby="about">
-			<div class="section__head">
-				<h2 id="about">About</h2>
-				<a class="section__more" href={url('/cv/')}>Curriculum vitae</a>
-			</div>
-			<div class="about">
-				<div class="prose">
-					<About />
-				</div>
-				<aside class="about__side" aria-label="Interests and education">
-					{portraitExists && <img class="about__portrait" src={url(PORTRAIT)} alt={`Portrait of ${SITE.name}`} width="320" height="320" loading="lazy" />}
-					<h3>Interests</h3>
-					<ul>
-						{(about!.data.interests ?? []).map((item) => <li>{item}</li>)}
-					</ul>
-					<h3>Education</h3>
-					<ul class="about__education">
-						{cv.education.map((item) => <li><strong>{item.title.split(',')[0]}</strong>, {item.org}, {item.years.split('–')[1]}</li>)}
-					</ul>
-				</aside>
-			</div>
-		</section>
-
-		<section class="section" aria-labelledby="projects">
-			<div class="section__head">
-				<h2 id="projects">Current projects</h2>
-				<a class="section__more" href={url('/research/')}>All research</a>
-			</div>
-			<ul class="cards">
+		<section class="themes-section" aria-labelledby="themes">
+			<h2 id="themes" class="visually-hidden">Research themes</h2>
+			<ul class="themes">
 				{
-					projects.map((project) => (
+					themes.map((theme) => (
 						<li>
-							<article class="card">
-								<p class="card__kicker">{project.data.short}</p>
-								<h3>{project.data.title}</h3>
-								<p>{project.data.summary}</p>
-								<p>
-									<a href={projectHref(project.id)}>Read about this project</a>
-								</p>
+							<article class="tile" data-tile={theme.id}>
+								<div class="tile__media">
+									{theme.id === 'geoai' && (
+										<img
+											class="tile__still"
+											src={url('/research/coastal-wetland-layers.webp')}
+											width="1200"
+											height="750"
+											alt="Four data layers of the same coastal wetland, where the Roanoke River meets Albemarle Sound, stacked: lidar elevation at the bottom, then Sentinel-2 optical imagery, Sentinel-1 C-band radar, and on top NISAR L-band radar in false color, in which the swamp forest along the river is pale."
+											decoding="async"
+										/>
+									)}
+									{theme.id === 'coastal' && (
+										<img
+											class="tile__still"
+											src={url(`/research/${coastal.id}_still.webp`)}
+											width="1200"
+											height="750"
+											alt={coastal.data.image!.alt}
+											decoding="async"
+											data-animation={url(`/research/${coastal.id}.webp`)}
+										/>
+									)}
+									{theme.id === 'forestry' && (
+										<video
+											class="tile__still"
+											poster={url(`/research/${forest.id}.webp`)}
+											width="1200"
+											height="750"
+											aria-label={forest.data.image!.alt}
+											preload="none"
+											muted
+											loop
+											playsinline
+										>
+											<source src={url(`/research/${forest.id}.mp4`)} type="video/mp4" />
+										</video>
+									)}
+								</div>
+								<div class="tile__body">
+									<h3>
+										<a href={themeHref(theme.id)}>{theme.title}</a>
+									</h3>
+									<p>{theme.text}</p>
+									<p class="tile__more">{count(theme.id)} projects</p>
+								</div>
 							</article>
 						</li>
 					))
 				}
 			</ul>
+			<p class="picture-note">
+				The first picture stacks four data layers of a coastal wetland where the Roanoke River meets Albemarle
+				Sound: NISAR L-band radar from July 12, 2026 (NASA-ISRO SAR Mission, provisional product, ASF DAAC),
+				Sentinel-1, Sentinel-2, and lidar elevation. The second shows NOAA's STOFS-2D-Global storm surge forecast
+				and ERA5 wind during a nor'easter in September 2026. The third shows USGS 3D Elevation Program lidar points. Contains
+				modified Copernicus Sentinel data and modified Copernicus Climate Change Service information.
+				<span class="hover-only">Point at the second or third picture to play it.</span>
+			</p>
 		</section>
 
 		<section class="section" aria-labelledby="pubs">
@@ -102,56 +129,58 @@ const { Content: About } = await render(about!);
 				<h2 id="pubs">Selected publications</h2>
 				<a class="section__more" href={url('/publications/')}>All publications</a>
 			</div>
-			<PublicationList items={featured} />
+			<PublicationList items={featured} themes={themeLabels} maxAuthors={3} />
 		</section>
 
-		<section class="section" aria-labelledby="future">
+		<section class="section" aria-labelledby="about">
 			<div class="section__head">
-				<h2 id="future">Future research</h2>
-			</div>
-			<div class="prose">
-				<Future />
-			</div>
-		</section>
-
-		<section class="section" aria-labelledby="teaching">
-			<div class="section__head">
-				<h2 id="teaching">Teaching and mentoring</h2>
-				<a class="section__more" href={url('/teaching/')}>Courses and experience</a>
-			</div>
-			<div class="prose">
-				<p>
-					I teach geospatial data science by starting from a real task and working through data, method,
-					validation, and communication. I am prepared to teach spatial data science, GIS, and remote sensing, and
-					to develop courses in GeoAI and high-performance geospatial computing.
-				</p>
-				<p>
-					At UNC I currently co-advise one MS student, advise three undergraduate researchers, and serve on two PhD
-					committees. Two former mentees are authors of 2026 papers in <em>Landscape Ecology</em>.
-				</p>
-			</div>
-		</section>
-
-		<section class="section contact" id="contact" aria-labelledby="contact-title">
-			<div class="section__head">
-				<h2 id="contact-title">Contact</h2>
-			</div>
-			<div class="two-col">
-				<address>
-					<p>
-						<a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-					</p>
-					<p>
-						{SITE.department}<br />
-						{SITE.institution}<br />
-						{CONTACT.addressLines.map((line) => <>{line}<br /></>)}
-					</p>
-				</address>
-				<ul class="link-list">
-					{PROFILES.map((profile) => <li><a href={profile.href}>{profile.label}</a></li>)}
+				<h2 id="about">About</h2>
+				<ul class="section__links">
+					<li><a href={url('/teaching/')}>Teaching and mentoring</a></li>
 					<li><a href={url('/cv/')}>Curriculum vitae</a></li>
 				</ul>
+			</div>
+			<div class:list={['about', { 'about--portrait': portraitExists }]}>
+				<div class="prose">
+					<About />
+				</div>
+				{portraitExists && <img class="about__portrait" src={url(PORTRAIT)} alt={`Portrait of ${SITE.name}`} width="320" height="320" loading="lazy" />}
 			</div>
 		</section>
 	</div>
 </Base>
+
+<script>
+	// A theme picture moves while the pointer is on it or its link has keyboard focus. Nothing moves
+	// for visitors who ask for reduced motion, on touch screens, or without this script.
+	const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	for (const tile of document.querySelectorAll<HTMLElement>('[data-tile]')) {
+		const still = tile.querySelector<HTMLImageElement>('img[data-animation]');
+		const video = tile.querySelector<HTMLVideoElement>('video');
+		let animation: HTMLImageElement | null = null;
+		const start = () => {
+			tile.classList.add('is-active');
+			if (reduced) return;
+			if (still && !animation) {
+				animation = document.createElement('img');
+				animation.className = 'tile__over';
+				animation.alt = '';
+				animation.setAttribute('width', still.getAttribute('width')!);
+				animation.setAttribute('height', still.getAttribute('height')!);
+				animation.src = still.dataset.animation!;
+				still.after(animation);
+			}
+			video?.play().catch(() => {});
+		};
+		const stop = () => {
+			tile.classList.remove('is-active');
+			video?.pause();
+		};
+		tile.addEventListener('pointerenter', (event) => {
+			if (event.pointerType === 'mouse') start();
+		});
+		tile.addEventListener('pointerleave', stop);
+		tile.addEventListener('focusin', start);
+		tile.addEventListener('focusout', stop);
+	}
+</script>

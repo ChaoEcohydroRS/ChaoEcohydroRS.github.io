@@ -2,6 +2,7 @@
   {
     "id": "forested-wetlands-nisar",
     "group": "ongoing",
+    "theme": "geoai",
     "kicker": "Forested wetlands · NASA NISAR, 2026-2029",
     "title": "Inundation, subsidence, and tree mortality in forested wetlands",
     "text": "In a NASA NISAR project led by Tamlin Pavelsky at UNC, I develop the algorithms that identify inundation beneath forest canopies from NISAR, SWOT, and Sentinel-1. The work begins in the lower Roanoke River floodplain.",
@@ -16,6 +17,7 @@
   {
     "id": "high-tide-flooding",
     "group": "ongoing",
+    "theme": "coastal",
     "kicker": "Coastal flooding · In progress",
     "title": "High-tide flooding in coastal communities",
     "text": "With the Coastal Hazards Lab at NC State and colleagues at UNC, I task commercial radar satellites (Capella) and compare what they record with flood sensors on the ground, to learn how often low-lying streets flood at high tide.",
@@ -30,6 +32,7 @@
   {
     "id": "coastal-water-clarity",
     "group": "ongoing",
+    "theme": "coastal",
     "kicker": "Coastal water · In progress",
     "title": "Coastal water clarity from ICESat-2",
     "text": "With collaborators at Oregon State University, I work on estimating how quickly light fades with depth in coastal water (the diffuse attenuation coefficient, Kd) from ICESat-2 photon profiles.",
@@ -45,6 +48,7 @@
   {
     "id": "florence-flood-mapping",
     "group": "published",
+    "theme": "coastal",
     "kicker": "Flood mapping · 2022",
     "title": "Flood mapping with radar during Hurricane Florence",
     "text": "Repeat-pass L-band airborne radar (UAVSAR) mapped how flood extent changed from day to day during Hurricane Florence in 2018.",
@@ -62,6 +66,7 @@
   {
     "id": "ghost-forests",
     "group": "published",
+    "theme": "geoai",
     "kicker": "Coastal forests · 2025",
     "title": "Ghost forests on the Atlantic coast",
     "text": "A deep learning study with sub-meter aerial imagery mapped 11.9 million standing dead trees across 11 Atlantic-coast states and found extensive, previously undocumented ghost forests.",
@@ -77,6 +82,7 @@
   {
     "id": "canopy-height",
     "group": "published",
+    "theme": "forestry",
     "kicker": "Forest structure · 2025",
     "title": "Canopy height from GEDI, optical, and SAR data",
     "text": "Interpretable machine learning fuses optical and SAR data with GEDI lidar samples to map canopy height in southeastern North Carolina.",
@@ -92,6 +98,7 @@
   {
     "id": "peace-athabasca-delta",
     "group": "published",
+    "theme": "geoai",
     "kicker": "Wetlands · 2023",
     "title": "Wetland vegetation from imaging spectroscopy, radar, and lidar",
     "text": "In the Peace-Athabasca Delta, airborne imaging spectroscopy mapped plant communities with over 85 percent accuracy. UAV lidar and radar added vegetation structure and flooding.",

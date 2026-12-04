@@ -26,6 +26,8 @@ export interface Publication {
 	note?: string;
 	/** Id of a project page (src/content/projects/<id>.md) this paper relates to. */
 	project?: string;
+	/** Research theme (an id in src/data/themes.json), shown as a label on the homepage. */
+	theme?: string;
 	home: boolean;
 }
 
@@ -76,6 +78,7 @@ export function parseBibTeX(input: string): Publication[] {
 			url: fields.url,
 			note: fields.note,
 			project: fields.project,
+			theme: fields.theme,
 			home: (fields.selected ?? '').toLowerCase() === 'home',
 		});
 	}

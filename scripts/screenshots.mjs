@@ -6,8 +6,9 @@
  *   SITE_URL=https://chaoecohydrors.github.io/ npm run screenshots     # the published site
  *
  * Serves dist/ under the base path, visits every page, fails on any failed request or
- * console error, exercises the homepage figure (switch, 3D, no-WebGL fallback, reduced
- * motion), and writes screenshots to .screenshots/.
+ * console error, exercises the theme tiles on the homepage and the schematic figure on the
+ * Research page (switch, 3D, no-WebGL fallback, reduced motion), and writes screenshots to
+ * .screenshots/.
  */
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -56,12 +57,50 @@ try {
 		await context.close();
 	}
 
-	// Homepage figure: switch, then 3D, at desktop size.
+	// Homepage theme tiles: still at first, moving while the pointer is on them.
+	{
+		const context = await browser.newContext({ viewport: sizes.desktop });
+		const page = await context.newPage();
+		watch(page, 'tiles');
+		await page.goto(server.origin + base, { waitUntil: 'networkidle' });
+		check((await page.locator('[data-tile]').count()) === 3, 'homepage shows three theme tiles');
+		const video = page.locator('[data-tile="forestry"] video');
+		check(await video.evaluate((v) => v.paused && v.readyState === 0), 'forestry video waits for the pointer and loads nothing');
+		await page.locator('[data-tile="forestry"]').hover();
+		await page.waitForTimeout(1500);
+		check(await video.evaluate((v) => !v.paused && v.currentTime > 0), 'forestry video plays while the pointer is on it');
+		await page.locator('[data-tile="coastal"]').hover();
+		await page.waitForTimeout(1500);
+		check(await video.evaluate((v) => v.paused), 'forestry video pauses when the pointer leaves');
+		check(await page.locator('[data-tile="coastal"] img.tile__over').evaluate((img) => img.complete && img.naturalWidth > 0 && getComputedStyle(img).opacity === '1'),
+			'coastal tile shows the animation while the pointer is on it');
+		check(await page.locator('[data-tile="geoai"] img').evaluate((img) => img.complete && img.naturalWidth === 1200), 'GeoAI tile shows the coastal wetland data layers');
+		await page.locator('.themes').screenshot({ path: `${out}${tag}-tiles-coastal-hover.png` });
+		await page.locator('[data-tile="coastal"] h3 a').click();
+		await page.waitForURL(/\/research\/#coastal$/);
+		check(true, 'a tile leads to its theme on the Research page');
+		await context.close();
+	}
+	{
+		const context = await browser.newContext({ viewport: sizes.desktop, reducedMotion: 'reduce' });
+		const page = await context.newPage();
+		watch(page, 'tiles-reduced');
+		await page.goto(server.origin + base, { waitUntil: 'networkidle' });
+		await page.locator('[data-tile="forestry"]').hover();
+		await page.locator('[data-tile="coastal"]').hover();
+		await page.waitForTimeout(800);
+		check(await page.locator('[data-tile="forestry"] video').evaluate((v) => v.paused), 'with reduced motion the forestry video does not play');
+		check((await page.locator('[data-tile="coastal"] img.tile__over').count()) === 0, 'with reduced motion the coastal animation is not loaded');
+		await context.close();
+	}
+
+	// Schematic figure on the Research page: switch, then 3D, at desktop size.
+	const research = server.origin + base + 'research/';
 	{
 		const context = await browser.newContext({ viewport: sizes.desktop });
 		const page = await context.newPage();
 		watch(page, 'figure');
-		await page.goto(server.origin + base, { waitUntil: 'networkidle' });
+		await page.goto(research, { waitUntil: 'networkidle' });
 		const figure = page.locator('#terrain-figure');
 		const opacity = (selector) => page.locator(selector).evaluate((el) => getComputedStyle(el).opacity);
 		check((await opacity('.terrain__still--obs')) === '1', 'observations still is shown first');
@@ -103,7 +142,7 @@ try {
 		});
 		const page = await context.newPage();
 		watch(page, 'no-webgl');
-		await page.goto(server.origin + base, { waitUntil: 'networkidle' });
+		await page.goto(research, { waitUntil: 'networkidle' });
 		check(!(await page.getByRole('button', { name: 'View in 3D' }).isVisible()), 'without WebGL the 3D button is not offered');
 		await page.getByRole('radio', { name: 'Estimates' }).check();
 		await page.waitForTimeout(600);
@@ -115,7 +154,7 @@ try {
 	{
 		const context = await browser.newContext({ viewport: sizes.desktop, javaScriptEnabled: false });
 		const page = await context.newPage();
-		await page.goto(server.origin + base, { waitUntil: 'load' });
+		await page.goto(research, { waitUntil: 'load' });
 		await page.getByRole('radio', { name: 'Estimates' }).check();
 		await page.waitForTimeout(600);
 		check((await page.locator('.terrain__still--est').evaluate((el) => getComputedStyle(el).opacity)) === '1', 'without JavaScript the switch still swaps stills');
@@ -127,7 +166,7 @@ try {
 	{
 		const context = await browser.newContext({ viewport: sizes.desktop, reducedMotion: 'reduce' });
 		const page = await context.newPage();
-		await page.goto(server.origin + base, { waitUntil: 'networkidle' });
+		await page.goto(research, { waitUntil: 'networkidle' });
 		const duration = await page.locator('.terrain__still--obs').evaluate((el) => getComputedStyle(el).transitionDuration);
 		check(/^0s(, 0s)*$/.test(duration), `reduced motion removes the still transition (${duration})`);
 		await context.close();
